@@ -1,0 +1,1179 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype,needspace}
+\usepackage[hidelinks,unicode]{hyperref}
+\setmainfont{Times New Roman}
+\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\C}{\mathcal C}
+\newcommand{\M}{\mathcal M}
+\newcommand{\N}{\mathcal N}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\ex}{\mathbb E}
+\newcommand{\cost}{E^\infty}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\lo}{\lesssim_{\mathrm{e}}}
+\newcommand{\ad}{^\dagger}
+\newcommand{\cov}{\mathsf c}
+\newcommand{\eqq}{\mathrel{\mathop:}=}
+\hypersetup{pdftitle={Balanced quantum lifts of classical information inequalities},pdfauthor={Zirun Nie}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries Balanced quantum lifts of\\ classical information inequalities\par}
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.0, 18 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+Every classical linear information inequality on $k$ variables is the
+restriction of a balanced, unconditional quantum inequality on $6k$
+systems under identification of registers. This answers a question
+of Xuyang Peng. A single integer matrix works for all the inequalities
+at a given $k$. It annihilates additive set functions and retracts the
+closed quantum entropy cone onto the classical cone. Three common
+registers in place of the second half of the systems give a second
+retraction on $3k+3$ systems. We obtain nonsemialgebraic
+three-dimensional sections of both the closed quantum cone modulo
+additive functions and its dual on fifteen systems. The proof replaces
+the product vectors in an earlier unbalanced extraction theorem by
+products of operators. Their local ranks absorb the entropy of private
+noise. A rank bound from one branch of a binary tree pays for a
+Hilbert--Schmidt estimate on the other.
+
+\section{Restriction and independent noise}\label{sec:intro}
+
+Give six observers a copy of a classical bit $U$, together with
+independent private strings $N_a$ of length $m$. Each observer has
+entropy $H(U)+m$. The group has entropy $H(U)+6m$. The difference
+$5m$ can be arbitrarily large, even though the shared bit is
+perfectly recorded. A balanced entropy inequality gives exactly the
+same answer for every $m$. A proof which pays for the difference
+between the group entropy and a single entropy loses this property.
+
+We take logarithms to base two. An entropy vector on a finite set
+$\Omega$ has entry $h(A)$ for each nonempty $A\subseteq\Omega$,
+and $h(\varnothing)=0$ throughout. We use the closed conic hulls
+$\C_k$ of Shannon entropy vectors of finite joint laws and
+$\Q_m$ of von Neumann entropy vectors of states of $m$
+finite-dimensional systems, with no dimension bound. Write $\M_m$
+for the space of functions $A\mapsto\sum_{a\in A}d_a$ and
+$q_m$ for the quotient by this space. A form is \emph{balanced}
+if it vanishes on $\M_m$. Write
+\[
+       \overline{\Q}^{\,b}_m=\overline{q_m(\Q_m)} .
+\]
+This notation explicitly takes the closure after the projection.
+A matrix is balanced if every row is balanced.
+
+Label six registers by each of $1,\ldots,k$.
+For a set $A$ of registers let $\pi A$ be the set of labels in $A$.
+The repetition map is $(\iota b)(A)=b(\pi A)$.
+For a second map $J$, keep three registers per label and add
+three flags. A set containing a flag has value $b([k])$,
+and any other set has value $b(\pi A)$.
+Both maps are defined on the entire space of set functions.
+On a classical law they are realized by diagonal states, each flag
+holding the whole tuple in the second construction.
+
+\begin{theorem}\label{thm:main}
+For every $k\ge1$ there are explicit balanced integer matrices
+$R$ and $R_F$ such that
+\[
+\begin{array}{ll}
+      R\Q_{6k}=\C_k,       & R\iota=\mathrm{id},\\
+      R_F\Q_{3k+3}=\C_k,   & R_FJ=\mathrm{id}.
+\end{array}
+\]
+The identities hold on all set functions. Both images remain
+exactly $\C_k$ on the closed quotients. The images of $\C_k$
+under $q_{6k}\iota$ and $q_{3k+3}J$ are exposed faces of the
+respective closed quotients.
+\end{theorem}
+
+Thus a classical coefficient row $a$ lifts to $aR$,
+with its coefficients recovered exactly on identifying the six
+registers of each label. This applies even to an unbalanced $a$.
+The lift is valid on all quantum states exactly when $a$ is valid
+on all classical distributions. It has no independence, symmetry or
+copy assumptions on the input. The flags in the second line are useful
+when the number of systems matters. Only the first line is needed for
+identification of registers in Peng's question \cite[\S14]{peng}.
+
+\paragraph{Relation to earlier work.}
+The question of keeping the same systems, raised by Cadney, Linden
+and Winter \cite{clw}, has a different answer. Even fully separable
+states can violate a balanced classical law \cite{fanizza}.
+Peng gave a balanced family on twenty systems with specified
+classical restrictions \cite{peng}. The manuscript
+\emph{Eight-System Entropy Inequalities and an Integer Retraction
+onto the Classical Cone} \cite{eight} gives an integer retraction
+on $3k+1$ systems and one by identification on $4k$ systems.
+The maps there need not vanish on modular functions
+\cite[\S6]{eight}. Its eight-system inequalities and the
+separation results of \cite{peng} concern other thresholds.
+
+Our proof builds on the separable comparison, product-column
+construction, capacity argument and three-color tree of
+\cite[\S\S3--6]{eight}. We use the modular normalization from
+\cite[\S2.2]{peng}. The new issue is to make the cost independent
+of all the private strings at once. Consider the private string of a single observer. Its state
+is $I/2^m$. A test selecting one string has norm one but
+succeeds with probability $2^{-m}$. Passing to the norm loses
+exactly the factor we need. We allow a column to occupy a
+whole private subspace and keep the trace of the test against
+the state of that column. Summing it over
+all tuples would cost the sum of the individual label entropies.
+We use a projection on another color to reduce that sum to the
+entropy of a joint system. Its position \emph{after} the rejection
+test on that color is essential.
+
+Section~\ref{sec:rates} states a quantitative estimate with local
+or shared auxiliary registers. Sections~\ref{sec:frame}
+and~\ref{sec:tree} prove it. The rest of the proof is linear,
+including the integer correction. Appendix~\ref{app:ent} gives a spectral proof of the increment
+bound in the entanglement estimate. Appendix~\ref{app:cube}
+uses subspace ranks to reduce the largest multiplier in the
+integer correction from order $4^k$ to $O(k^2 2^{k/2})$.
+
+\section{The entropy cost of a label}\label{sec:rates}
+
+For disjoint sets of systems, use $h(A\mid B)=h(AB)-h(B)$
+and $I_h(A:B)=h(A)+h(B)-h(AB)$. Juxtaposition denotes disjoint
+union. On an entropy vector $h$ set
+\[
+ d_a=h(a\mid\Omega\setminus\{a\}),\qquad
+ f(A)=h(A)-\sum_{a\in A}d_a .
+\]
+Submodularity, which for quantum entropy is strong subadditivity,
+makes $f$ increasing and submodular. The numbers $d_a$ may be
+negative. Both $f$ and mutual information are invariant under
+adding an arbitrary modular function to $h$.
+
+The data are $3k$ distinct systems $X_{ic}$, with label
+$i\in[k]$ and color $c\in\{1,2,3\}$. Write
+\[
+ X_i=\prod_c X_{ic},\qquad X_L=\prod_{i\in L}X_i,\qquad
+ D_c=\prod_i X_{ic},\qquad X=X_{[k]}.
+\]
+We use $L_c$ for the occurrence $\prod_{i\in L} X_{ic}$.
+For each $i$ choose three disjoint systems $Y_{ic}$ outside
+$X_i$ and three disjoint systems $Z_{ic}$ outside
+$Y_i=\prod_cY_{ic}$. A system here may be a group of registers.
+Write $Z_i=\prod_c Z_{ic}$. In particular $Z_{ic}$ can contain
+$X_{ic}$. Choices for different labels may overlap. Put
+\begin{align}
+ b(L)&= f(X_L),\qquad b_i=b(\{i\}), \notag\\
+ \gamma_i&=\sum_c h(Y_{ic}\mid Z_{ic})-h(Y_i\mid Z_i),\notag\\
+ e_i&=\gamma_i+\sum_c\big[b_i-I_h(X_{ic}:Y_{ic})\big],
+ \qquad e=\sum_i e_i . \label{eq:error}
+\end{align}
+These are balanced integer forms. The chain rule and submodularity
+give $\gamma_i\ge0$. For every $i,c$ the bracket in
+\eqref{eq:error} is the sum of the nonnegative numbers
+\[
+    \delta_{ic}=b_i-f(X_{ic}),\qquad
+    u_{ic}=f(X_{ic}\mid Y_{ic}).
+\]
+In particular $e$ controls the sum of \emph{all} these errors.
+
+\begin{theorem}[Extraction with private entropy]\label{thm:extract}
+For $h\in\Q_{|\Omega|}$ one has
+\[
+       \dist_\infty(b,\C_k)\le (7k+4)e .
+\]
+\end{theorem}
+
+We first work with one state, writing $S$ for its entropy function.
+The following are rates in bits per copy,
+\begin{align}
+ w_i &= I_S(X_i:Y_i)+\gamma_i,\qquad
+ r_{ic}=w_i-I_S(X_{ic}:Y_{ic}), \notag\\
+ t_{ic} &= S(X_{ic}\mid Y_{ic})=d_{X_{ic}}+u_{ic},\notag\\
+ s_{ic} &= e_i-\delta_{ic}-u_{ic},\qquad
+ p_{ic}=t_{ic}+s_{ic}=d_{X_{ic}}+e_i-\delta_{ic}. \label{eq:rates}
+\end{align}
+The rate $w_i$ pays for the number of messages of label $i$.
+The rate $p_{ic}$ pays for the rank of an operator attached to a
+message at $X_{ic}$. Indeed, data processing and monotonicity of $f$
+give
+\[
+      I_S(X_{ic}:Y_{ic})\le I_S(X_i:Y_i)\le b_i,\qquad
+      0\le r_{ic}\le e_i.
+\]
+A cut on color $c$ will be estimated using a different color $a$.
+For that reason $s_{ic}$ leaves out the error at $c$. Indeed,
+for $a\ne c$,
+\[
+ 0\le r_{ia}\le\gamma_i+\delta_{ia}+u_{ia}\le s_{ic}\le e_i.
+\]
+Even when $t_{ic}$ is negative, $p_{ic}\ge0$. Weak monotonicity gives
+\[
+ 0\le t_{ic}+S(X_{ic}\mid X_{ia})
+ \le 2t_{ic}+\delta_{ia},
+\]
+since $S(X_{ic}\mid X_{ia})\le d_{X_{ic}}+\delta_{ia}$
+and $d_{X_{ic}}\le t_{ic}$. Now use $s_{ic}\ge\delta_{ia}$.
+Write $p_{Lc}=\sum_{i\in L}p_{ic}$ and $p_c=p_{[k]c}$.
+Two bounds will account for all the private rates,
+\begin{align}
+ b(L)-e &\le S(L_c)-p_{Lc}\le b(L),\label{eq:local}\\
+ S(D_g)+e+\sum_{c\ne g}p_c&\le S(X)+3e\qquad(g=1,2,3).
+ \label{eq:global}
+\end{align}
+For the first, enlarging $L_c$ to $X_L$ in $f$ costs at most
+$\sum_{i\in L}\delta_{ic}$ by submodularity.
+The same sum reappears with opposite sign in the rank allowance,
+\[
+ S(L_c)-p_{Lc}=f(L_c)+\sum_{i\in L}(\delta_{ic}-e_i).
+\]
+This proves both local bounds. For the second inequality, cancel
+the $d$ terms and use $f(D_g)\le f(X)$ and
+$\sum_i(e_i-\delta_{ic})\le e$ on the two colors other than $g$.
+In the bit example, with matching copies as helpers, $w_i=H(U)$,
+$r_{ic}=0$ and $p_{ic}=m$ for every $m$.
+
+\paragraph{Conventions for tensor powers.}
+Fix the state, the registers and $k$. Write $A_n\lo B_n$ for
+$A_n\le 2^{o(n)} B_n$ for nonnegative numbers. A rate in an exponent
+always refers to the original state. We suppress the tensor-power
+superscript on registers. A projection has high mass if its
+expectation in the indicated tensor power is $1-o(1)$. Its action
+on a purification then changes the vector by $o(1)$ in norm.
+This remains true for a fixed ordered product of high-mass positive
+contractions, by telescoping.
+
+At each subsystem $U$ a spectral typical projection $P_U$ has
+high mass, rank at most $2^{nS(U)+o(n)}$ and
+$\|P_U\rho_U^{\otimes n}P_U\|\lo 2^{-nS(U)}$.
+Also $P_U\le 2^{nS(U)+o(n)}\rho_U^{\otimes n}$.
+These facts follow by applying the law of large numbers to the
+negative logarithm of a sampled eigenvalue. Consequently a projection
+of rank at most $2^{n(S(U)-a)}$, $a>0$, has mass $o(1)$,
+uniformly over such projections. One can allow a subexponential factor
+when $a$ is fixed. When removing very large eigenvalues below, we
+use a positive slack tending to zero slowly enough to dominate the
+typical width and previous subexponential factors.
+No simultaneous typical projection for overlapping marginals is
+used. Such issues are material for general quantum states \cite{collins}.
+
+\section{Operator columns from a separable comparison}\label{sec:frame}
+
+For a state $\omega$ on laboratories $U_1,\ldots,U_s$, let
+$E_R(\omega)$ be the infimum of the quantum relative entropy
+$D(\omega\Vert\sigma)=\tr\omega(\log\omega-\log\sigma)$ over fully
+separable states, with the usual support condition. These states
+are convex combinations of tensor products of local pure states.
+Let $\cost(\omega)=\lim_n E_R(\omega^{\otimes n})/n$ with copies
+grouped at each laboratory. The limit exists by subadditivity.
+
+We need two properties of this comparison. First,
+\begin{equation}
+ \cost(Y_{i1}:Y_{i2}:Y_{i3})\le\gamma_i .
+ \label{eq:ent}
+\end{equation}
+This is the extension bound of \cite[Theorem 3.3]{eight}. We
+give details in the appendix. Second, for any upper bound $a$ on
+$\cost(U_1:\cdots:U_s)$ there are fully separable $\sigma_n$ and
+high-mass projections $G$ on $U=\prod U_j$ with
+\begin{equation}
+             \sigma_n\ \ge\ 2^{-n(S(U)+a)-o(n)} G .
+ \label{eq:comp}
+\end{equation}
+Indeed, fix a block length with a comparator of relative entropy
+per copy at most $a+\epsilon$. On independent blocks measure its
+spectrum in the true state. The mean negative log eigenvalue is
+at most the block length times $S(U)+a+\epsilon$.
+Keep the eigenvalues of the product at least
+$2^{-n(S(U)+a+2\epsilon)}$. Let $\epsilon$ decrease along a
+sequence. For a finite number of comparisons take common multiples
+of the block lengths before increasing them. This is the block
+argument of \cite[Lemma 4.2]{eight}.
+
+\begin{lemma}[Mixed columns]\label{lem:frame}
+For each label $i$ there are $N_i=2^{nw_i+o(n)}$ messages $z$
+and contractions $K_{ic}(z)$ on the respective $X_{ic}$ with
+\begin{equation}
+ \rank K_{ic}(z)\lo 2^{np_{ic}},\qquad
+ \left\|\sum_z K_{ic}(z)K_{ic}(z)\ad\right\|\lo 2^{nr_{ic}} .
+ \label{eq:frame}
+\end{equation}
+Define the block row $V_i$ on a direct sum of $N_i$ copies of the
+space of $X_i$ by giving its $z$-th block the value
+$\bigotimes_c K_{ic}(z)$. There is a contraction $T_i$ from the
+space of $X_i$ to this direct sum such that
+\[
+  \|V_iT_i\|\le 1+o(1),\qquad
+  \|(V_iT_i-I)\psi\|=o(1)
+\]
+on a purification $\psi$ of the tensor power. The constructions
+can all use the same sequence of $n$.
+\end{lemma}
+
+\begin{proof}
+Suppress $i$ in this proof, so $X$ here denotes just $X_i$.
+Write $Y=\prod Y_c$. We first form a weighted product of local
+positive contractions. On $X_cY_c$ let
+\[
+  A_c=(I\otimes P_{Y_c}) P_{X_cY_c}(I\otimes P_{Y_c}),
+  \qquad A=\bigotimes_c A_c .
+\]
+These contractions have high mass. The spectral upper bound for
+$P_{X_cY_c}$ in terms of the true density, followed by the
+typical upper bound for that density on $Y_c$, gives
+\begin{equation}
+               \|\tr_{X_c} A_c\|\lo 2^{nt_c}.
+ \label{eq:ptrace}
+\end{equation}
+Use \eqref{eq:comp} on $Y$ with $a=\gamma$ by \eqref{eq:ent}.
+Write its comparator $\sigma$ as an ensemble of
+$\bigotimes_c |u_c\rangle\langle u_c|$. Define
+\[
+ B_c(u_c)=\langle u_c| A_c |u_c\rangle,\qquad
+ B(u)=\bigotimes_c B_c(u_c),\qquad
+ \tau=\ex_u B(u).
+\]
+Here $B_c$ acts on $X_c$, has norm at most one and has trace
+$\lo 2^{nt_c}$. The same draw $u$ is used for the three factors.
+For every positive $D$ on $X$,
+\begin{equation}
+       \tr D\tau=\tr (D\otimes\sigma)A .
+ \label{eq:pairing}
+\end{equation}
+
+\paragraph{Why the number of messages has rate $w$.}
+The spectral projection $\Pi$ of $\tau$ above
+$2^{-nw-o(n)}$ has high mass for a suitable choice of slack.
+To prove this, let $F$ be the complementary spectral projection.
+If $\tr\rho_X^{\otimes n}F\ge a_0>0$ along a subsequence, set
+$D=F P_X F$. This contraction has rank at most
+$2^{nS(X)+o(n)}$ and mass at least $a_0^2-o(1)$, since
+\[
+ \|P_X F\psi\|\ge|\langle\psi,P_X F\psi\rangle|
+              \ge a_0-\|(I-P_X)\psi\|.
+\]
+Use $G$ from \eqref{eq:comp} and the typical projection $P_{XY}$.
+The squared norm of
+$(D^{1/2}\otimes G)A^{1/2}P_{XY}\psi$
+is bounded below by $a_0^2-o(1)$. Bounding the typical density on
+$XY$ from above therefore gives
+\[
+       \tr (D\otimes G)A\ge 2^{nS(XY)-o(n)}.
+\]
+In this step the squared Hilbert--Schmidt norm can only increase
+when the final $P_{XY}$ is removed. By \eqref{eq:pairing} and
+\eqref{eq:comp},
+\[
+ \tr D\tau \ge 2^{n(S(XY)-S(Y)-\gamma)-o(n)}
+            = 2^{n(S(X)-w)-o(n)} .
+\]
+The spectral bound on $F$ and the rank of $D$ contradict this
+lower bound if the cutoff has an extra negative exponent dominating
+both errors. Equivalently, first fix any positive rate slack, then
+pass to a diagonal sequence. This proves the claim even when $F$
+and $P_X$ fail to commute.
+
+\paragraph{Passing to a finite list.}
+Take $N$ independent draws from the ensemble, and use the blocks
+$B(u_z)^{1/2}$ for a preliminary row $V^0$.
+This is the sampling step of \cite[Lemma 5.2]{eight} with operators
+in place of vectors. Put $g=\tau^+\Pi\psi$, where $+$ denotes
+the inverse on the support, and $y_z=B(u_z)^{1/2}g/N$.
+Identities on the purifying space are understood. Then
+\[
+ \ex\|V^0y-\Pi\psi\|^2
+ \le \frac{\langle g,\tau g\rangle}{N}
+ = \ex\|y\|^2 .
+\]
+Indeed the variance of the average is bounded using $B(u)^2\le B(u)$.
+Choose $N=2^{nw+o(n)}$ large enough that the right side tends to
+zero, using $\langle g,\tau g\rangle\le 2^{nw+o(n)}$.
+There is a list for which both errors tend to zero.
+If $P$ is the left singular projection of $V^0$ at singular values
+at least one, then
+$\|(I-P)\psi\|\le\|\psi-V^0 y\|+\|y\|=o(1)$.
+Thus $T=(V^0)^+P$ is a contraction and $V^0T=P$.
+
+\paragraph{Local cuts.}
+At color $c$ the sum of the local squares has trace at most
+$2^{n(w+t_c)+o(n)}$. Remove its eigenspaces above
+$2^{nr_c+o(n)}$, choosing the slack so that the discarded space
+has negligible mass. This is possible because
+$w+t_c-r_c=S(X_c)$. Multiply each local square root on the left
+by the surviving projection. The resulting row $V^1$ satisfies
+$V^1T=(\bigotimes_c L_c)P$ with $L_c$ the local cuts.
+It therefore still reconstructs $\psi$ and has
+$\|V^1T\|\le1$. Each local operator has squared Hilbert--Schmidt
+norm $\lo 2^{nt_c}$.
+
+Finally delete local singular directions with squared singular value
+below $2^{-ns_c-o(n)}$, with $s_c=s_{ic}$ from \eqref{eq:rates}.
+The rank left in a block is $\lo 2^{n(t_c+s_c)}$.
+To control the change to the whole row, change one color at a time.
+If $\Delta_z$ is the discarded part at that color, choose any other
+color $a$. For the row difference $L$ at this step,
+\[
+   \|L\|^2\le
+    \max_z\|\Delta_z\|^2\,
+    \left\|\sum_z K_a(z)K_a(z)\ad\right\|
+      \le 2^{-ns_c-o(n)}\,2^{nr_a+o(n)} .
+\]
+This follows by summing the products of the positive local squares,
+bounding the unused factors by identities. A singular cut decreases
+the local square in positive order. Since $r_a\le s_c$, a vanishing
+rate slack larger than the preceding errors makes the bound $o(1)$.
+Telescoping gives $\|V-V^1\|=o(1)$ and proves the lemma.
+\end{proof}
+
+\section{Testing overlapping marginals}\label{sec:tree}
+
+Set $\mathcal Z=\prod_i[N_i]$, $V=\bigotimes_i V_i$ and
+$T=\bigotimes_i T_i$. Make one typical cut on the entire data
+system \emph{before} taking the inverse and put $x=T P_X\psi$.
+Since $\|VT\|\le1+o(1)$, telescoping and typicality give
+\begin{equation}
+ \|x\|\le1,\qquad \|Vx-\psi\|=o(1),\qquad
+ \|\tr_{\rm ref}|x\rangle\langle x|\|\lo 2^{-nS(X)}.
+ \label{eq:reconstruct}
+\end{equation}
+Indeed the last marginal is $T P_X\rho_X^{\otimes n}P_X T\ad$
+and $T$ is a contraction. This cut involves no individual marginal test.
+For $H\subseteq\mathcal Z$ let $D_H$ select the summands indexed
+by $H$ in the domain of $V$. A condition on $z_L$ alone will
+also denote its cylinder in $\mathcal Z$.
+
+For a color $c$ and $z_L\in\prod_{i\in L}[N_i]$ put
+\[
+ K_{Lc}(z_L)=\bigotimes_{i\in L}K_{ic}(z_i),\qquad
+ M_{Lc}(z_L)=2^{-np_{Lc}}K_{Lc}(z_L)K_{Lc}(z_L)\ad .
+\]
+Then $\tr M_{Lc}(z_L)\lo1$, by the rank estimate.
+On the full color use $K_c(z)$ and $M_c(z)$.
+A trace bound against $M_{Lc}$ extends to the same exponential
+bound against $M_c$ by taking the trace of the other factors.
+All subexponential factors are uniform over the messages and events.
+
+\subsection{Converting a local trace bound into a test of the source}
+
+Choose $\theta>3e$ and put $\lambda=2^{-n\theta}$. A single
+message might contain a direction on which a test succeeds with
+certainty, even when the normalized trace of the test is exponentially
+small. We need the latter bound to hold after all messages are combined.
+
+\begin{lemma}\label{lem:guard}
+Let $E=\bigotimes_c E_c$ with contractions on the three colors.
+Suppose $\mathcal Z$ is covered by a fixed finite number of sets
+$H$. For each $H$ there are distinct colors $c,g$ with
+\begin{equation}
+ \tr E_c M_c(z) E_c\ad\lo\lambda\quad(z\in H),
+ \qquad \rank E_g\lo 2^{nS(D_g)} .
+ \label{eq:guard}
+\end{equation}
+The pair may depend on $H$. Then $\|E\psi\|=o(1)$.
+\end{lemma}
+
+\begin{proof}
+For the color with the rank bound we have, by \eqref{eq:frame},
+\[
+ \sum_{z\in\mathcal Z}\|E_g K_g(z)\|_{\HS}^2
+   \le \rank E_g\left\|\sum_z K_g(z)K_g(z)\ad\right\|
+   \lo 2^{n(S(D_g)+e)}.
+\]
+The factor inside the norm is a tensor product of local sums.
+The squared Hilbert--Schmidt norm of a block row is the sum
+over its blocks. On $H$ bound the other two factors pointwise,
+using the saving $\lambda$ at $c$. Thus
+\begin{align*}
+ \|EVD_H\|_{\HS}^2
+ &=\sum_{z\in H}\prod_a\|E_a K_a(z)\|_{\HS}^2\\
+ &\lo \lambda\,2^{n(S(D_g)+e+\sum_{a\ne g}p_a)}
+ \le 2^{n(S(X)+3e-\theta)}
+\end{align*}
+by \eqref{eq:global}. Summing over the cover bounds
+$\|EV\|_{\HS}^2$ by the same rate.
+
+Let $\xi=\tr_{\rm ref}|x\rangle\langle x|$.
+The Hilbert--Schmidt estimate supplies exactly the norm needed in
+\eqref{eq:reconstruct},
+\[
+    \|EVx\|^2=\tr EV\xi V\ad E\ad
+        \le\|\xi\|\|EV\|_{\HS}^2\lo 2^{n(3e-\theta)} .
+\]
+This tends to zero. Contractivity of $E$ now gives the assertion.
+The typical cut was made before applying $T$. Cutting $x$ afterwards
+and estimating the error using $\|V\|$ could incur an exponential loss.
+\end{proof}
+
+\subsection{Events and enlargements}
+
+Use a binary tree with a leaf for each nonempty $L\subseteq[k]$,
+of depth $\ell_L\le k$, the root having depth zero. For example,
+prune the empty leaf from a complete tree and suppress its unary
+parent. Assign colors so that at each branching the parent and
+the two children have distinct colors. This scheme and the
+saturation argument below follow \cite[\S5]{eight}.
+
+For an event $H$ on the messages of $L$, define, on each color,
+\[
+ W_c(H)=\sum_{z_L\in H} K_{Lc}(z_L)K_{Lc}(z_L)\ad,\qquad
+ \tr W_c(H)\lo |H|2^{np_{Lc}} .
+\]
+Let $\N(H)$ adjoin to $H$ the messages with
+$\tr W_c(H) M_{Lc}(z_L)\ge\lambda^2$ for some color.
+By \eqref{eq:frame},
+\[
+ \sum_{z_L} \tr W_c(H) M_{Lc}(z_L)
+       \lo 2^{n(e-p_{Lc})}\tr W_c(H).
+\]
+Consequently
+\begin{equation}
+              |\N(H)|\lo 2^{ne}\lambda^{-2}|H|.
+ \label{eq:enlarge}
+\end{equation}
+Write $H^j$ for $j$ iterations starting at $H^0$.
+
+For the leaf $L$ of color $c$ define
+\[
+ G_L^0=\{z_L:\tr P_{L_c} M_{Lc}(z_L)\ge\lambda\}.
+\]
+The typical rank, \eqref{eq:frame} and \eqref{eq:local} give
+$|G_L^0|\lo 2^{n(b(L)+e)}\lambda^{-1}$.
+For a fixed $\eta>0$ set
+\begin{equation}
+ \beta=(2k+1)\theta+(k+1)e+\eta.
+ \label{eq:beta}
+\end{equation}
+We seek a probability law $q$ on $\mathcal Z$ with
+\begin{equation}
+ q_L(G_L^{\ell_L})=1,\qquad
+ q_L(z_L)\le 2^{-n(b(L)-\beta)}\quad\text{for every }L,z_L .
+ \label{eq:q}
+\end{equation}
+The support and the caps control opposite sides of the entropy.
+
+Start with zero mass. Add mass to an allowed tuple whenever every
+marginal atom it uses is below its cap. Stop at total mass one or
+when none can be increased. Each step before success saturates a
+new atom, so this terminates. If it fails, let $U_L^0$ be the
+saturated atoms. Then $|U_L^0|\le 2^{n(b(L)-\beta)}$,
+and every tuple is covered by some $U_L^0$ or the complement
+of some $G_L^{\ell_L}$. At a vertex $v$ of depth $j$ put
+\[
+ \mathcal B_v=
+ \bigcup_{L\ {\rm below}\ v}
+    \big(U_L^j\ \cup\ (G_L^{\ell_L-j})^c\big).
+\]
+A leaf is included among its own descendants. The root event is
+all tuples. The event at each branching is contained in the union
+of the two child events.
+
+\subsection{Constructing the projections}
+
+Suppose failure occurs along a subsequence.
+We construct a projection $R_v$ on each vertex's color $c$ with
+\begin{equation}
+   \tr (I-R_v)M_c(z)\lo\lambda \quad (z\in\mathcal B_v),
+        \qquad \|R_v\psi\|=o(1).
+ \label{eq:goals}
+\end{equation}
+The first requirement is local to each message. The second is
+tested each time on the original state.
+
+\paragraph{Leaves.}
+Write $P=P_{L_c}$ and $W=W_c(U_L^{\ell_L})$. Use
+\[
+     R_v=I-P+\I_{[\lambda,\infty)}(P W P).
+\]
+The second summand is a subprojection of $P$ of rank at most
+$\lambda^{-1}\tr W$. Its exponential rate is at most
+\[
+ \theta+b(L)-\beta+k(e+2\theta)+p_{Lc}
+                 \le S(L_c)-\eta
+\]
+by \eqref{eq:local}, \eqref{eq:enlarge} and \eqref{eq:beta}.
+This proves the second requirement. Off $G_L^0$ the first follows
+from $I-R_v\le P$. On $U_L^{\ell_L}$ the compression of $W$
+by $I-R_v$ has norm at most $\lambda$. It dominates the compression
+of the local square of each relevant block. That square has rank
+$\lo 2^{np_{Lc}}$, giving \eqref{eq:goals} after normalization.
+
+\paragraph{Branching.}
+For any event $H$ on $L$ in the current color let
+\[
+    B=W_c(H)+\lambda^2 I,\qquad B^\vee=\lambda^2 B^{-1}.
+\]
+With $M=M_{Lc}(z_L)$ the two estimates we need are
+\begin{align}
+ z_L\in H &\ \Longrightarrow\ \tr B^{-1}M\lo 1, \notag\\
+ z_L\notin\N(H)&\ \Longrightarrow\ \tr B M\lo\lambda^2.
+ \label{eq:both}
+\end{align}
+For the first, $B^{-1/2}K_{Lc}(z_L)$ is a contraction whose rank
+is $\lo 2^{np_{Lc}}$. This is where the last singular cut in
+Lemma~\ref{lem:frame} is needed. The second follows from the
+definition of enlargement. Replacing $B$ by $B^\vee$ interchanges
+the two roles.
+
+At depth $j$ sum, over descendant leaves, $B$ for $U_L^j$
+and $B^\vee$ for $G_L^{\ell_L-j-1}$, with identities on the rest of
+that color. Denote the sum by $T$ and put
+$R_v=\I_{[\lambda,\infty)}(T)$. For every summand $B'$,
+\[
+ \|(I-R_v)(B')^{1/2}\|^2\le\lambda .
+\]
+Thus $\tr (I-R_v) M_c(z)\le
+\lambda\tr (B')^{-1} M_c(z)$. Apply \eqref{eq:both} to a
+summand witnessing $z\in\mathcal B_v$. This proves the first
+requirement. Outside the union of the child events, the other
+estimate for \emph{every} summand gives
+\begin{equation}
+       \tr R_v M_c(z)\le\lambda^{-1}\tr T M_c(z)\lo\lambda .
+ \label{eq:outside}
+\end{equation}
+No commutation of the summands is used.
+
+\paragraph{Where the other branch is used.}
+Let $Q_1,Q_2$ be the child projections on colors $g_1,g_2$.
+Assume the second requirement in \eqref{eq:goals} for both children.
+Use the three factors
+\begin{equation}
+   E_c=R_v,\qquad
+   E_{g_j}=P_{D_{g_j}}(I-Q_j)\quad(j=1,2).
+ \label{eq:order}
+\end{equation}
+On the first child event the first child's factor gives the small
+trace, since its typical projection is applied last.
+The other child's factor has rank at most the rank of its typical
+projection. On the second event exchange the children. On the
+remaining messages use \eqref{eq:outside} and either rank bound.
+Lemma~\ref{lem:guard} now gives $\|E\psi\|=o(1)$.
+Each child factor changes $\psi$ by $o(1)$ by the induction
+hypothesis and typicality. The factors on different colors commute,
+so $\|R_v\psi\|=o(1)$. Reversing the order within a child factor
+in \eqref{eq:order} would lose the small trace estimate. Already
+on a plane, if $Q$ projects onto $e_1$ and $P$ onto the line
+through $e_1+e_2$, then
+\[
+          P(I-Q)e_1=0,\qquad \|(I-Q)Pe_1\|^2=1/4 .
+\]
+It is the first expression that vanishes on the rejected direction.
+
+At the root take $I-R_{\rm root}$ on its color, a full typical
+projection on another color and the identity on the third.
+The first requirement on all messages and Lemma~\ref{lem:guard}
+give $\|(I-R_{\rm root})\psi\|=o(1)$ after removing the typical
+projection. This contradicts the second requirement, including
+when $k=1$ and the root is a leaf.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:extract}]
+The law in \eqref{eq:q} exists eventually. The cap gives a lower
+bound by min-entropy and the support gives an upper bound,
+\[
+ b(L)-\beta\le n^{-1}H(q_L)
+       \le b(L)+(k+1)e+(2k+1)\theta+o(1).
+\]
+The vectors $n^{-1}H(q)$ lie in $\C_k$. Let $n$ increase, then
+let $\eta\downarrow0$ and $\theta\downarrow3e$.
+Both error bounds tend to $(7k+4)e$. The conclusion passes to
+conic sums by adding the approximating classical vectors, and
+then to limits by closedness and continuity of distance.
+\end{proof}
+
+\section{Two balanced integer maps}\label{sec:transfer}
+
+For a nonempty $D\subseteq[k]$ put
+$\cov_D(L)=\I\{D\cap L\ne\varnothing\}$.
+This is the entropy vector of a fair bit seen by exactly the labels
+in $D$. For any set function $a$ vanishing at the empty set, write
+\[
+ a=\sum_{D\ne\varnothing} m_D(a)\cov_D,\qquad
+ m_D(a)=\sum_{E\subseteq D}(-1)^{|D|-|E|}
+                 \big[a([k])-a([k]\setminus E)\big].
+\]
+Indeed the difference in brackets is the sum of the coefficients
+over nonempty subsets of $E$. This is Boolean inversion.
+The common $a([k])$ cancels for each nonempty $D$, so
+$|m_D(a)|\le 2^{|D|}\|a\|_\infty$.
+With $b,e$ from \eqref{eq:error} define
+\begin{equation}
+      \mathcal R h=b+2^k(7k+4)e\sum_{D\ne\varnothing}\cov_D .
+ \label{eq:matrix}
+\end{equation}
+In row $L$ the last sum is $2^k-2^{k-|L|}$. The conversion of an
+approximation into a positive correction is the one in
+\cite[Corollary 5.4]{eight}. If $h\in\Q_{|\Omega|}$, take a closest
+point $g\in\C_k$ to $b$. Theorem~\ref{thm:extract} and the
+coefficient bound show that $\mathcal R h-g$ is a nonnegative
+combination of the $\cov_D$. Thus $\mathcal R h\in\C_k$.
+Every coefficient is integral and every row is balanced.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $R$ take distinct $Y_{ic}$ and $Z_{ic}=X_{ic}$.
+On a repetition $\iota a$ every last increment $d_a$ vanishes
+since removing one register leaves all labels. Each paired mutual
+information in \eqref{eq:error} is the value of the singleton
+and each $\gamma_i$ is zero. This gives $R\iota a=a$
+on the entire vector space.
+
+For $R_F$ use the same three flags for every label,
+\[
+            Y_{ic}=F_c,\qquad Z_{ic}=D_c .
+\]
+On $Ja$, $I(X_{ic}:F_c)=a(\{i\})$. The flag conditioned on
+the whole corresponding color costs zero, as do all flags
+conditioned on all the data. Again $d_a=0$ at each physical
+register, and $R_FJa=a$. A flag is used only to prove a statement
+about the marginal on $X_i$ in Lemma~\ref{lem:frame}. The maps
+$V_i,T_i$ act solely on $X_i$ and its message space. Thus using
+the same flags for all $i$ creates no simultaneous measurement
+requirement. This accounts for the saving of $3k-3$ systems.
+
+Diagonal realization gives the reverse inclusions in the two image
+claims. Balance factors both maps through the quotient, and
+closure leaves their images unchanged since $\C_k$ is closed.
+
+For exposure on $6k$ systems let $B_i=X_iY_i$. Use the
+nonnegative balanced form
+\[
+               \sum_i\sum_{a\in B_i}\big[f(B_i)-f(a)\big].
+\]
+When it vanishes, any missing part of $B_i$ can be added to
+a set already meeting $B_i$ at zero cost in $f$. This follows
+from monotonicity and submodularity. Hence $f=\iota b$, and
+the retraction puts $b$ in $\C_k$. Conversely the form vanishes
+on all repetitions.
+For $3k+3$ systems use
+\[
+ \sum_{i,c}\big[f(X_i)-f(X_{ic})\big]
+   +f(\Omega)-f(X)+\sum_c\big[f(\Omega)-f(F_c)\big].
+\]
+Its vanishing gives repetition on the data and the common value
+$f(X)$ on every set containing a flag. Thus $f=Jb$ and the same
+argument applies. These tests work on the closed quotients, since
+$f$ is a linear choice of representative, and monotonicity and
+submodularity of this representative persist under limits.
+\end{proof}
+
+\paragraph{An explicit row.}
+For $k=2$, take the first construction. The lift of
+$I(1:2)$ is
+\[
+      f(X_1)+f(X_2)-f(X_1X_2)+72e.
+\]
+The integer $72$ comes from $2^2(7\cdot2+4)$ times
+$2+2-3$. The row vanishes on a private bit appended to any
+single register, including any helper. On a repeated pair of
+classical variables the error term is zero. This example displays
+the map, with no claim that the correction for this particular
+inequality is optimal.
+
+\section{What survives the quotient}\label{sec:consequence}
+
+\subsection{Validity and images}
+
+Theorem~\ref{thm:main} is an equality of cones before applying
+any further map. If $L$ is a linear map on the classical coordinates,
+then
+\begin{equation}
+           LR_F\Q_{3k+3}=L\C_k=LR\Q_{6k}.
+ \label{eq:exact}
+\end{equation}
+In particular there is no closure on either image in this formula.
+
+\begin{corollary}\label{cor:univ}
+For each positive $d$ there is a fixed $m$ for which every
+computably enumerable $D\subseteq\mathbb Q^d$ admits a balanced
+integer matrix $A$ with $A\Q_m=\operatorname{cone}D$,
+where the right side uses finite conic combinations.
+The closures of balanced rational images in dimension $d$ are
+exactly the closed conic hulls of such sets.
+\end{corollary}
+\begin{proof}
+Use Chen's exact realization theorem \cite[Theorem 4]{chen}
+on $k=N(d)$ classical variables and then \eqref{eq:exact}.
+One can take $m=3N(d)+3$.
+
+For the converse let $A$ be rational. Entropies of finite states
+are computably approximable on a dense effective family, for
+example normalized Gram matrices over the complex rationals in all
+dimensions. It suffices to obtain rational vectors in $A\Q_m$
+approximating their images. Expand the entropy vector in the
+$\cov_D$ basis and round every coefficient \emph{upwards}, by
+taking a rational upper endpoint of an interval enclosure.
+This adds a nonnegative combination of classical entropy vectors,
+so the rounded vector belongs to $\Q_m$. Arbitrarily fine such
+roundings followed by $A$ give the required enumeration.
+\end{proof}
+
+\begin{corollary}\label{cor:dec}
+For every sufficiently large fixed number of systems, deciding
+validity of balanced integer linear quantum entropy inequalities
+is $\Pi^0_1$-complete under computable many-one reductions.
+Hardness already holds on a subspace where every invalid row
+has a finite diagonal counterexample.
+\end{corollary}
+\begin{proof}
+Apply the fixed-arity classical theorem in Franks's supplement
+\cite{franks} and use $a\mapsto aR$. The map is injective since
+$R\iota=\mathrm{id}$. A classical violation at a finite law lifts
+by $\iota$. Extra systems can be ignored at all larger arities.
+For membership in $\Pi^0_1$, a strict violation on a finite state
+is detectable in the enumeration just described, using interval
+bounds until the upper endpoint is negative. Validity on finite states
+is equivalent to validity on their closed conic hull.
+\end{proof}
+
+\subsection{Three-dimensional sections at fifteen systems}
+
+We spell out the geometric consequence because passing from an
+unbalanced statement to the quotient can lose an entire family
+of constraints. The dual of $\overline{\Q}^{\,b}_m$ is identified
+with the cone of balanced valid rows.
+
+\begin{theorem}\label{thm:sections}
+For $m\ge15$ the closed quotient $\overline{\Q}^{\,b}_m$ and its
+dual have three-dimensional linear sections which are not
+semialgebraic. Some two-dimensional balanced linear image of
+$\Q_m$ is not closed.
+\end{theorem}
+
+\begin{proof}
+We use the classical part of the section and growth argument
+in \cite[\S\S7.1, 7.9--7.10]{eight}. We record which ingredients
+are needed so that no unbalanced quantum law is used on the quotient.
+On classical variables $A,B,C,D$ let
+\begin{align*}
+ I &= I(A:B)-I(A:B\mid C)-I(A:B\mid D)-I(C:D),\\
+ L &= \sum_{E=C,D}\big[I(A:E\mid B)+I(B:E\mid A)\big],\qquad
+ W = H(A).
+\end{align*}
+These are linear forms in the fifteen entropies. The symmetrized
+exponential family of Dougherty, Freiling and Zeger
+\cite[Theorem 10]{dfz}, in the weaker form of
+\cite[Eq.~(7.1)]{eight}, gives for $s\ge1$
+\begin{equation}
+      (2^s-1)I\le W+\big((s-2)2^{s-1}+1\big)L .
+ \label{eq:growth}
+\end{equation}
+Here $I(A:B)$ on the right has been bounded by $H(A)$.
+
+Let $V$ be the three-dimensional space with the following values,
+in coordinates $(x,y,z)$, as in \cite[Eq.~(7.18)]{eight}.
+\[
+\begin{array}{c|c}
+  \text{set} & \text{value}\\ \hline
+  A,\ B & z\\
+  C,\ D &(z+x+2y)/2\\
+  \text{pairs other than }CD & z+x+y\\
+  CD,\ \text{triples and the full set} & z+x+2y
+\end{array}
+\]
+On $V$, $(I,L,W)=(y-2x,4x,z)$. The affine construction in
+\cite[\S7.10]{eight} supplies classical vectors in $V$ with
+$x>0$ and $y/x$ unbounded. In detail, its two word entropies
+are $N$, the five ordinary pair entropies are $N+M$, and
+the independent tags jointly have entropy $N+M+R$ and determine
+both words. Averaging over the exchange of the two tag variables
+gives $(x,y,z)=(M-R,R,N)$. There $p=2^j+1$,
+$R=j\log p$ and $M-R=j\log 3+\log(2jp^2+1)$.
+Thus $I/L$ is unbounded even on that classical section.
+The diagonal examples suffice for this assertion.
+
+Let $K$ be either the image of $V\cap\C_4$ under $(I,L,W)$
+or the closure of the image of all of $\C_4$ under this map.
+The first is closed since the three coordinates are invertible on
+$V$. In both cases $L,W\ge0$ and \eqref{eq:growth} holds.
+For all sufficiently large real $t$ the quantity
+\[
+       u(t)=\min\{w:(t,1,w)\in K\}
+\]
+exists by scaling, convexity and closedness. Set $s=\lfloor 2t\rfloor$.
+Then
+\[
+    u(t)\ge (2t-s+2)2^{s-1}-t-1 \ge 2^{2t-2}
+\]
+for sufficiently large $t$. If $K$ were semialgebraic, real
+quantifier elimination would make this a semialgebraic function,
+by the Tarski--Seidenberg theorem. On the graph of a semialgebraic
+function at least one of finitely many nonzero polynomials in
+$(t,w)$ vanishes at every point, since otherwise all signs would
+persist on a neighborhood. For large $t$ the leading coefficients
+in $w$ are nonzero. The usual polynomial root bound is then at
+most a power of $t$ times a constant, a contradiction.
+Thus both cones $K$ fail to be semialgebraic. The same holds for
+the dual of the second cone by the bipolar theorem and quantifier
+elimination.
+
+Now use $k=4$ and the map with three flags. The intersection with
+$q_{15}J V$ in the closed quotient is exactly
+$q_{15}J(V\cap\C_4)$ by the left inverse $R_F$.
+In the dual take the span of the three rows
+$I R_F,L R_F,W R_F$. They are independent by the calculation
+on $V$, and their valid combinations correspond precisely to the
+dual of the second cone $K$. These are the claimed sections.
+Finally, scaling the examples to $I=1$ makes $L$ tend to zero,
+whereas \eqref{eq:growth} excludes $(I,L)=(1,0)$ for every
+finite $W$. Apply \eqref{eq:exact} to the two rows.
+For larger $m$ append trivial systems in the primal and ignore
+them in the dual. Restriction is well defined on the quotients
+and is a left inverse to trivial extension.
+\end{proof}
+
+\appendix
+\section{The extension bound by spectral comparison}\label{app:ent}
+
+We verify the input \eqref{eq:ent}. The statement and the iteration
+below are from \cite[Theorem 3.3]{eight}. For the increment we
+give a proof using only local typical filters, bypassing the
+pure-state entanglement identity in that paper.
+
+For any fixed number of laboratories write $Y=(Y_c)_c$ and
+$Z=(Z_c)_c$. In $\cost(YZ)$ the laboratory at $c$ holds
+$Y_cZ_c$. Put
+\[
+         \gamma=\sum_c S(Y_c\mid Z_c)-S(Y\mid Z).
+\]
+First we prove
+\begin{equation}
+             \cost(YZ)\le\cost(Z)+\gamma .
+ \label{eq:incr}
+\end{equation}
+Use \eqref{eq:comp} at $Z$ with $a=\cost(Z)$. Just as in
+\eqref{eq:ptrace}, choose high-mass positive contractions $A_c$
+on $Y_cZ_c$ with
+$\|\tr_{Y_c} A_c\|\lo 2^{nS(Y_c\mid Z_c)}$.
+For $A=\bigotimes_c A_c$ the positive operator
+\[
+      \omega=A^{1/2}(I_Y\otimes\sigma_n)A^{1/2}
+\]
+is fully separable across the laboratories, since both filters are
+products. Its trace is $\lo 2^{n\sum_c S(Y_c\mid Z_c)}$.
+On the other hand
+\[
+ \omega\ge 2^{-n(S(Z)+\cost(Z))-o(n)}
+       A^{1/2}(I_Y\otimes G)A^{1/2}.
+\]
+The final positive contraction has high mass on $(YZ)^n$.
+Its spectral projection at eigenvalues at least $1/2$ therefore
+has high mass as well. After normalizing $\omega$ to trace one
+we have a fully separable state dominating
+$2^{-n(S(YZ)+\cost(Z)+\gamma)-o(n)}$ times this projection.
+
+For clarity, a comparison of this kind with rate $S(U)+b$ implies
+$\cost(U)\le b$. Mix the comparator equally with the maximally
+mixed state in dimension $(\dim U)^n$. Operator monotonicity of
+the logarithm gives an upper bound on its negative log of
+$n(S(U)+b)+o(n)$ on the high-mass projection and
+$n\log\dim U+1$ on the complement, in the sense of a single
+block-diagonal upper bound. Take the expectation and subtract
+$nS(U)$. Division by $n$ proves \eqref{eq:incr}.
+
+Next, for any two lists $U,V$ one has
+\begin{equation}
+           \cost(\rho_U\otimes\rho_V)\le\cost(\rho_{UV}).
+ \label{eq:decouple}
+\end{equation}
+Here each party holds its parts of both lists. To see this, on
+$n$ independent copies cyclically shift all $V$ slots by one
+position in every laboratory. This is a local unitary, and
+each resulting slot has marginal $\rho_U\otimes\rho_V$ when
+$n\ge2$. Apply the equal-marginal superadditivity theorem of
+Mazzola, Sutter and Renner \cite[Proposition 5.1]{msr}.
+Its five hypotheses hold for the fully separable comparison sets.
+They are closed and convex, contain the maximally mixed state,
+are invariant under common permutations of the slots and are
+closed under discarding slots and taking products. This proves
+\eqref{eq:decouple} in the limit.
+
+For $j\ge1$ append an independent auxiliary list with state
+$\rho_Y^{\otimes(j-1)}$ to $Z$. The increment in
+\eqref{eq:incr} is still bounded by $\gamma$, since the
+additional entropies cancel. Apply \eqref{eq:decouple} to the
+fresh $Y$ and the augmented $Z$ before using that increment.
+With $a_j=\cost(\rho_Y^{\otimes j}\otimes\rho_Z)$ this gives
+$a_j\le a_{j-1}+\gamma$. Local partial trace and regularization
+on identical copies give $j\cost(Y)\le a_j$. Thus
+\[
+            j\cost(Y)\le\cost(Z)+j\gamma .
+\]
+Let $j$ tend to infinity. This proves \eqref{eq:ent}, without
+requiring additivity on two different states.
+
+\section{A smaller correction by subspace ranks}\label{app:cube}
+
+There is a cost to using the bit basis twice in
+\eqref{eq:matrix}. We first pay for inversion and then add a bit
+for every nonempty subset. The largest multiplier of $(7k+4)e$
+is $2^k(2^k-1)$. Here we give another choice of rows, with
+largest multiplier $O(k^2 2^{k/2})$.
+
+Put $q=1+2^{\lfloor k/2\rfloor}+2^{\lceil k/2\rceil}$ and
+$d=2q$. For $t=|L|$ define
+\[
+       P(L)=d\,t(2k+1-t)-\I\{t>0\}.
+\]
+\begin{proposition}\label{prop:cube}
+If $z(\varnothing)=0$ and $\|z\|_\infty\le 1$, then
+$P+z\in\C_k$. In particular one may replace \eqref{eq:matrix} by
+\[
+              \mathcal R' h=b+(7k+4)eP
+\]
+in both parts of Theorem~\ref{thm:main}.
+\end{proposition}
+\begin{proof}
+It suffices to treat sign vectors $z$ on the nonempty sets,
+by convexity. We shall realize the signs one layer at a time.
+Fix $1\le a\le k$ and any family $\mathcal H$ of $a$-subsets.
+Over a prime field of order greater than $k$ we claim that
+\begin{equation}
+         L\longmapsto d\min(a,|L|)-\I\{L\in\mathcal H\}
+  \label{eq:layer}
+\end{equation}
+is the dimension of the sum of subspaces with labels in $L$.
+
+First encode the family by a $q$-square affine matrix
+$D(x)=D_0+\sum_i x_iD_i$ whose corank at $x=\I_L$ is exactly
+$\I\{L\in\mathcal H\}$ when $|L|=a$. We use the path construction
+for determinants \cite{valiant}. Divide the labels into two
+halves as evenly as possible. On the subsets of each half draw
+the tree joining every nonempty set to the set obtained by
+deleting its largest member $i$, with edge weight $x_i$.
+Orient the first tree away from its root $s$, the second toward
+its root $t$. For each $H\in\mathcal H$ add a unit edge from
+its left half to its right half. Denote the weighted adjacency
+matrix by $N$, with sources indexing columns. The matrix $I-N$
+is invertible by acyclicity. In
+\[
+       D(x)=\begin{pmatrix}I-N&e_s\\ e_t^{\mathsf T}&1\end{pmatrix}
+\]
+the last Schur complement is $1-\sum_{H\in\mathcal H}\prod_{i\in H}x_i$,
+by summing the paths. On the specified layer at most one path
+has weight one, and every other path has weight zero.
+
+We now turn this matrix test into subspaces without changing
+the ranks on either neighboring layer. Choose distinct field
+elements $\tau_i$. For label $i$ take the image of the following
+map of two $q$-vectors $u_i,v_i$ into $2a$ blocks of length $q$,
+\begin{align*}
+ &\tau_i^j u_i
+        &&(0\le j\le a-2),\\
+ &\tau_i^j v_i+j\tau_i^{j-1}D_i u_i+
+       \I\{j=a\}\tau_i^{a-1}D_0u_i
+        &&(0\le j\le a).
+\end{align*}
+The middle term in the second line is zero for $j=0$.
+On fewer than $a$ labels the sum map is injective, by first
+reading the upper blocks and then the lower ones. On more than
+$a$ labels it is surjective, since after filling the upper
+blocks we can fill the lower ones with the $v_i$ alone. Both
+claims use ordinary Vandermonde matrices.
+
+For $|L|=a$, let $F(T)=\prod_{i\in L}(T-\tau_i)$. The upper
+blocks sum to zero precisely for $u_i=u/F'(\tau_i)$ with a
+common $u$. Indeed Lagrange interpolation gives
+$\sum_{i\in L}\tau_i^j/F'(\tau_i)=\I\{j=a-1\}$ for $0\le j<a$,
+and the kernel has dimension $q$. To test whether the $v_i$
+can cancel the lower blocks, take their linear combination
+with the coefficients of $F$. This kills the $v_i$ and gives
+the only condition, since their map has rank $aq$. The
+derivative in the second line now cancels each denominator,
+leaving
+\[
+    \sum_{i\in L}F'(\tau_i)D_i u_i+
+            D_0\sum_{i\in L}\tau_i^{a-1}u_i=D(\I_L)u .
+\]
+When this vanishes the $v_i$ are unique. This proves
+\eqref{eq:layer}, including $a=1$.
+
+A finite-field subspace rank vector belongs to $\C_k$.
+Evaluate a uniform random linear functional on a basis of each
+subspace, and divide entropies by the logarithm of the field size.
+Take on each layer the sets on which $z=-1$. Twice the sum of
+\eqref{eq:layer} over the layers is $P+z$, as claimed.
+Finally use $z=(b-g)/((7k+4)e)$ with the closest point $g$
+from Section~\ref{sec:transfer} when $e>0$. For $e=0$ no
+correction is needed. The new rows are balanced and integral,
+and agree with the old rows wherever the error vanishes.
+\end{proof}
+
+\section*{Acknowledgment}
+The author set the research objective and requested explicit
+proofs and reproducible checks. Astra, an AI assistant from
+OpenAI, selected the restriction problem, developed the operator
+construction, the two maps and the rank correction, searched
+the literature, wrote this manuscript and prepared the accompanying
+computations and partial Lean proofs. The work is indebted to Xuyang Peng for formulating
+the restriction question and to the authors of \cite{eight} for
+the three-color extraction method. The cited preprints and their
+supplements are identified by version below.
+
+\begin{thebibliography}{10}
+\bibitem{clw}
+J. Cadney, N. Linden and A. Winter,
+\href{https://arxiv.org/abs/1107.0624v1}{Infinitely many constrained
+inequalities for the von Neumann entropy},
+\emph{IEEE Trans. Inf. Theory} \textbf{58} (2012), 3657--3663.
+\bibitem{chen}
+R. Chen,
+\href{https://arxiv.org/abs/2612.24922v1}{Universal linear images
+of entropy and rank cones}, arXiv:2612.24922v1 (2026),
+Theorems 1 and 4.
+\bibitem{collins}
+B. Collins,
+\href{https://arxiv.org/abs/2609.25726v1}{The failure of simultaneous
+quantum typicality}, arXiv:2609.25726v1 (2026).
+\bibitem{dfz}
+R. Dougherty, C. Freiling and K. Zeger,
+\href{https://arxiv.org/abs/1104.3602v1}{Non-Shannon information
+inequalities in four random variables}, arXiv:1104.3602v1 (2011),
+Theorem 10.
+\bibitem{eight}
+\href{https://github.com/devinokeefe/information-theory/blob/a3a27e26e59063f78e658ed9d396414795594d3e/papers/quantum-entropy-inequalities/unconditional-quantum-entropy-inequalities.pdf}{Eight-System Entropy Inequalities and an Integer Retraction onto the Classical Cone},
+preprint, repository \texttt{devinokeefe/information-theory},
+revision of 15 December 2026, commit \texttt{a3a27e26},
+Theorems 3.3, 5.1, 6.1 and Sections 7.1, 7.9--7.10.
+\bibitem{fanizza}
+M. Fanizza,
+\href{https://arxiv.org/abs/2612.06097v1}{Quantum entropies
+violate classical entropy inequalities without entanglement},
+arXiv:2612.06097v1 (2026).
+\bibitem{franks}
+B. Franks,
+\href{https://github.com/brofranks/math/blob/038bfc42fad22190f458a4e66233c69429cdc0ef/information-inequalities/paper/main.pdf}{The information inequality problem is undecidable},
+2026, commit \texttt{038bfc42}, with
+\href{https://github.com/brofranks/math/blob/038bfc42fad22190f458a4e66233c69429cdc0ef/information-inequalities/IIP/Fixed/Completeness.lean#L96-L111}{fixed-arity supplement},
+\texttt{IIP.validity\_fixed\_pi01Complete}.
+\bibitem{msr}
+G. Mazzola, D. Sutter and R. Renner,
+\href{https://arxiv.org/abs/2605.16500v1}{Robust generalized
+quantum Stein's lemma}, arXiv:2605.16500v1 (2026), Proposition 5.1.
+\bibitem{peng}
+X. Peng,
+\href{https://hexagonmath.org/2612.02058v1}{Nonpolyhedrality
+of the quantum entropy cone}, Hexagon 2612.02058v1 (2026),
+Sections 2.2 and 14.
+\bibitem{valiant}
+L. G. Valiant,
+\href{https://sites.math.washington.edu/~billey/colombia/references/valiant.completeness.1979.pdf}{Completeness classes in algebra},
+\emph{Proc. 11th ACM Symposium on Theory of Computing}
+(1979), 249--261.
+\end{thebibliography}
+\end{document}

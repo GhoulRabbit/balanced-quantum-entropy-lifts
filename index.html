@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balanced quantum lifts of classical information inequalities · Zirun Nie</title>
+<meta name="description" content="Every classical information inequality lifts to a balanced quantum law on six registers per label. Integer retractions, quotient faces and nonsemialgebraic sections. Xuyang Peng, Section 14, 2612.02058v1.">
+<meta name="citation_title" content="Balanced quantum lifts of classical information inequalities">
+<meta name="citation_author" content="Nie, Zirun">
+<meta name="citation_publication_date" content="2026/12/18">
+<meta name="citation_pdf_url" content="https://ghoulrabbit.github.io/balanced-quantum-entropy-lifts/paper.pdf">
+<meta name="citation_technical_report_institution" content="Qiuzhen College, Tsinghua University">
+<link rel="canonical" href="https://ghoulrabbit.github.io/balanced-quantum-entropy-lifts/">
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#16232e;background:#fdfdfb;font:1.17rem/1.65 Georgia,'Times New Roman',serif}
+main{max-width:47rem;padding:clamp(2rem,6vw,5.6rem) 1.35rem 2.5rem;margin:auto}
+h1,h2{font-weight:500;line-height:1.11;letter-spacing:-.023em}
+h1{font-size:clamp(2.45rem,6vw,3.65rem);margin:.45em 0 .52em}
+h2{font-size:1.72rem;margin:1.65em 0 .45em}
+header p,nav,footer,.series{font:1rem/1.6 system-ui,sans-serif;color:#495866}
+.series{font-size:.78rem;text-transform:uppercase;font-weight:600;letter-spacing:.12em;color:#2e675a}
+p{margin:.85em 0}
+nav{display:flex;flex-wrap:wrap;column-gap:1.3rem;row-gap:.65rem;align-items:center;border-block:1px solid #bdcdc8;margin:1.7rem 0;padding:1rem 0}
+a{color:#09594f;text-decoration-thickness:1px;text-underline-offset:.23em}
+a:hover{color:#13222f}
+nav a:first-child{background:#115c52;color:white;text-decoration:none;padding:.52rem 1rem;border-radius:3px}
+nav a:first-child:hover{background:#183d39}
+a:focus-visible{outline:3px solid #ec9f2e;outline-offset:.25rem}
+[lang=zh]{font-family:'Songti SC','SimSun',serif;line-height:1.9}
+footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;padding-top:.65rem}
+</style>
+</head>
+<body><main>
+<header>
+<div class="series">Quantum information · Preprint 1.0</div>
+<h1>Balanced quantum lifts of classical information inequalities</h1>
+<p>Zirun Nie · Qiuzhen College, Tsinghua University<br>18 December 2026</p>
+</header>
+<nav aria-label="Paper and reproducibility">
+<a href="paper.pdf">Read the paper</a>
+<a href="paper.tex">Source</a>
+<a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0">Version 1.0</a>
+<a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0/lean">Lean proofs</a>
+<a href="checks.txt">Finite checks</a>
+</nav>
+<h2>Can independent noise be free?</h2>
+<p>Six observers share a fair bit and each has a private string of length <i>m</i>. A balanced entropy inequality gives the same value for all <i>m</i>. Yet the gap between the entropy of the group and that of one observer is 5<i>m</i>. A proof charging for this gap loses its force as the strings grow.</p>
+<p><a href="https://hexagonmath.org/2612.02058v1">Xuyang Peng, Section 14</a>, asks whether every classical information inequality can be recovered by identification from a balanced quantum one. Theorem 1.1 gives a positive answer, using operator columns and three colors. The underlying unbalanced extraction is described in <a href="https://github.com/devinokeefe/information-theory/tree/a3a27e26e59063f78e658ed9d396414795594d3e/papers/quantum-entropy-inequalities">Eight-System Entropy Inequalities</a>.</p>
+<h2>Two integer maps</h2>
+<p>For <i>k</i> labels one balanced integer matrix maps the closed quantum entropy cone on 6<i>k</i> systems onto the closed classical cone. On repeating each variable six times it is the identity. The second map needs just 3<i>k</i>+3 systems, using three copies per label and three flags for the entire tuple.</p>
+<p>Theorem 6.3 gives nonsemialgebraic three-dimensional sections at fifteen systems, both in the closed quotient by additive functions and in its dual.</p>
+<p lang="zh">经典信息不等式能否通过识别重复标签，从平衡量子熵不等式恢复？每个标签取六个寄存器就够了。若另外允许三个共享寄存器存整组变量，四个经典变量只需十五个量子系统。</p>
+<h2>Construct an inequality</h2>
+<p><a href="lifts.py">Generate a sparse integer row</a> with either embedding. The <a href="rank_cube.py">subspace construction</a> implements the smaller asymptotic correction in Appendix B. The <a href="check.py">finite tests</a> include direct rank calculations. The 20 Lean theorems treat selected operator, capacity, inversion and rate arguments. See the <a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/blob/v1.0/README.md">reproduction notes</a> for the scope of each check.</p>
+<footer>
+<p>Nie, Zirun (2026). <em>Balanced quantum lifts of classical information inequalities</em>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0">https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0</a></p>
+<p>The author set the research objective. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments, searched the literature, wrote the manuscript and carried out the checks.</p>
+</footer>
+</main></body>
+</html>

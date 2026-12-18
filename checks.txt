@@ -1,0 +1,7 @@
+integer rows on k = 1 through 7 988
+physical private-bit tests 28662
+Boolean inversion and correction entries 5080
+binary cut-rank test inputs 300
+15-system basic table, index 2, expected -1 -1
+squared residuals with ordered and reversed filters 0 1/4
+rank-cube families, subspace dimensions 196 7500

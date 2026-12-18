@@ -1,0 +1,33 @@
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Mathlib pin in lakefile.toml. Fresh build with -DwarningAsError=true.
+Only the named mathematical statements below are checked.
+
+Balance/Branch.lean  SHA-256 c5e4fed87c73326dce415717e5dc8dee0bf261df32014ab5b2301efefd44bedc
+Balance/Operator.lean  SHA-256 25507ff63e8d28b36468fdd663b3bcb351082bf799286fa97a7681cb25d2d335
+Balance/Capacity.lean  SHA-256 0877ee44d67a2f966ce72251fbc5489694015ffdd7cb951bc43b4e986ff8251b
+Balance/Cover.lean  SHA-256 414e226af178d0deb6176a2789a2a8e9281c53860b01fa5d445e94e496c77041
+Balance.lean  SHA-256 fb03f089e3b5d68b4e8222f400cd52e3f7efb302e5c8b5f918570e1bc101992e
+
+Balance.branch_point  [Classical.choice, Quot.sound, propext]
+Balance.branch_bound  [Classical.choice, Quot.sound, propext]
+Balance.local_slack  [Classical.choice, Quot.sound, propext]
+Balance.branch_rate  [Classical.choice, Quot.sound, propext]
+Balance.normalized_window  [Classical.choice, Quot.sound, propext]
+Balance.saturated_slack  [Classical.choice, Quot.sound, propext]
+Balance.final_constant  [Classical.choice, Quot.sound, propext]
+Balance.hs_nonneg  [Classical.choice, Quot.sound, propext]
+Balance.inverse_after_typical_cut  [Classical.choice, Quot.sound, propext]
+Balance.hs_transfer  [Classical.choice, Quot.sound, propext]
+Balance.hs_triple  [Classical.choice, Quot.sound, propext]
+Balance.hs_blocks  [Classical.choice, Quot.sound, propext]
+Balance.guarded_block_test  [Classical.choice, Quot.sound, propext]
+Balance.capacity_or_cover  [Classical.choice, Quot.sound, propext]
+Balance.saturated_count  [Classical.choice, Quot.sound, propext]
+Balance.invert_insert  [Classical.choice, Quot.sound, propext]
+Balance.invert_powerset  [Classical.choice, Quot.sound, propext]
+Balance.invert_bound  [Classical.choice, Quot.sound, propext]
+Balance.seen_expansion  [Classical.choice, Quot.sound, propext]
+Balance.coverage_correction  [Classical.choice, Quot.sound, propext]
+
+4 proof modules, one aggregate import, 20 theorems.
+Exit status 0.
