@@ -1114,8 +1114,11 @@ correction is needed. The new rows are balanced and integral,
 and agree with the old rows wherever the error vanishes.
 \end{proof}
 
+\section*{Scope of the Lean proofs}
+The accompanying Lean development verifies twenty statements. These include the branch estimates with the private-rank allowance, the matrix estimates for the cut before inversion, the Hilbert--Schmidt bounds, the finite mass alternative, the count of saturated atoms and the Boolean inversion and correction formulas. The matrix estimates assume quantitative bounds on the finite blocks. We establish the analytic construction of those blocks, the typical subspace estimates, the projection tree, the cone theorems and the rank-cube construction in the text.
+
 \section*{Acknowledgment}
-I set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the restriction problem, developed the operator construction, the two maps and the rank correction, searched the literature, wrote this manuscript and prepared the accompanying computations and partial Lean proofs. The work is indebted to Xuyang Peng for formulating the restriction question and to the authors of \cite{eight} for the three-color extraction method. The cited preprints and their supplements are identified by version below.
+I set the research objective and requested explicit proofs and reproducible checks. Astra, an AI assistant from OpenAI, selected the restriction problem, developed the operator construction, the two maps and the rank correction, searched the literature, wrote this manuscript and prepared the accompanying computations and the Lean proofs described above. The work is indebted to Xuyang Peng for formulating the restriction question and to the authors of \cite{eight} for the three-color extraction method. The cited preprints and their supplements are identified by version below.
 
 \begin{thebibliography}{10}
 \bibitem{clw}

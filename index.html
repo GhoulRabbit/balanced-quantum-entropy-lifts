@@ -44,18 +44,18 @@ footer{margin-top:2.6rem;overflow-wrap:anywhere;border-top:1px solid #bdcdc8;pad
 <a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0/lean">Lean proofs</a>
 <a href="checks.txt">Finite checks</a>
 </nav>
-<h2>Can independent noise be free?</h2>
+<h2>Cost of independent noise</h2><p>Can independent noise be free?</p>
 <p>Six observers share a fair bit and each has a private string of length <i>m</i>. A balanced entropy inequality gives the same value for all <i>m</i>. Yet the gap between the entropy of the group and that of one observer is 5<i>m</i>. A proof charging for this gap loses its force as the strings grow.</p>
 <p><a href="https://hexagonmath.org/2612.02058v1">Xuyang Peng, Section 14</a>, asks whether every classical information inequality can be recovered by identification from a balanced quantum one. Theorem 1.1 gives a positive answer, using operator columns and three colors. The underlying unbalanced extraction is described in <a href="https://github.com/devinokeefe/information-theory/tree/a3a27e26e59063f78e658ed9d396414795594d3e/papers/quantum-entropy-inequalities">Eight-System Entropy Inequalities</a>.</p>
 <h2>Two integer maps</h2>
 <p>For <i>k</i> labels one balanced integer matrix maps the closed quantum entropy cone on 6<i>k</i> systems onto the closed classical cone. On repeating each variable six times it is the identity. The second map needs just 3<i>k</i>+3 systems, using three copies per label and three flags for the entire tuple.</p>
 <p>Theorem 6.3 gives nonsemialgebraic three-dimensional sections at fifteen systems, both in the closed quotient by additive functions and in its dual.</p>
 <p lang="zh">经典信息不等式能否通过识别重复标签，从平衡量子熵不等式恢复？每个标签取六个寄存器就够了。若另外允许三个共享寄存器存整组变量，四个经典变量只需十五个量子系统。</p>
-<h2>Construct an inequality</h2>
+<h2>Construction of an inequality</h2>
 <p><a href="lifts.py">Generate a sparse integer row</a> with either embedding. The <a href="rank_cube.py">subspace construction</a> implements the smaller asymptotic correction in Appendix B. The <a href="check.py">finite tests</a> include direct rank calculations. The 20 Lean theorems treat selected operator, capacity, inversion and rate arguments. See the <a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/blob/v1.0/README.md">reproduction notes</a> for the scope of each check.</p>
 <footer>
 <p>Nie, Zirun (2026). <em>Balanced quantum lifts of classical information inequalities</em>. Preprint, version 1.0. <a href="https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0">https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0</a></p>
-<p>The author set the research objective. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments, searched the literature, wrote the manuscript and carried out the checks.</p>
+<p>I set the research objective. Astra, an AI assistant from OpenAI, selected the problem, developed the arguments, searched the literature, wrote the manuscript and carried out the checks.</p>
 </footer>
 </main></body>
 </html>
