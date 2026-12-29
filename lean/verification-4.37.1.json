@@ -1,0 +1,178 @@
+{
+  "auditImports": [
+    "Balance.lean"
+  ],
+  "axiomChanges": {},
+  "axioms": {
+    "Balance.branch_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.branch_point": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.branch_rate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.capacity_or_cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.coverage_correction": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.final_constant": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.guarded_block_test": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.hs_blocks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.hs_nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.hs_transfer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.hs_triple": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.inverse_after_typical_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.invert_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.invert_insert": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.invert_powerset": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.local_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.normalized_window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.saturated_count": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.saturated_slack": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Balance.seen_expansion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "compilerOptions": [
+    "-j",
+    "1"
+  ],
+  "formalizationTag": "lean-v4.37.1",
+  "format": 1,
+  "lean": "6be762c4573d467cf3159beda61a8e74cc269a36",
+  "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+  "method": "Direct compilation and named axiom queries. The original version-specific wrapper was not run.",
+  "modules": [
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Balance/Branch.lean",
+      "sha256": "8bf36139c2f85ee8b3010cde00aa0d3e4eae75d2bc89bf11ac8a6e9a1a728f4d",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Balance/Capacity.lean",
+      "sha256": "4a283c0aa99b2157c68091ba50e211af84536adaed57ec2f7f655afdd3e6047b",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [],
+      "path": "Balance/Cover.lean",
+      "sha256": "b53e6e467c8b490ca84754ef55cfd818947f8d5afd2bb168b455c981d5fedc13",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Balance/Branch.lean"
+      ],
+      "path": "Balance/Operator.lean",
+      "sha256": "9b29628afb18bc5191118a105c2296a23a770357f38622679441d341993cab7e",
+      "warnings": 0
+    },
+    {
+      "exit": 0,
+      "localImports": [
+        "Balance/Branch.lean",
+        "Balance/Capacity.lean",
+        "Balance/Cover.lean",
+        "Balance/Operator.lean"
+      ],
+      "path": "Balance.lean",
+      "sha256": "fb03f089e3b5d68b4e8222f400cd52e3f7efb302e5c8b5f918570e1bc101992e",
+      "warnings": 0
+    }
+  ],
+  "packages": {
+    "Cli": "34f029c3662d55f9d83b8231c636030769aaa555",
+    "LeanSearchClient": "bb1df0f7eae8bd95584b37b5f6bd33c6440d2e3c",
+    "Qq": "18f91fdfbd847b5caa9f53cab0431d61a070bb7e",
+    "aesop": "ca855b22e68cfea2e5c1c10cc7df40ed293e1cc2",
+    "batteries": "18769424d1fbdc9c879be31a1c59d2f3aa5622b1",
+    "importGraph": "f0ec96a5dd1e6b3bc30b24b8d4a8654f44400fb4",
+    "mathlib": "58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf",
+    "plausible": "a8bf4891aaf66ddc65658bd750547a9bf92d24e9",
+    "proofwidgets": "b73b2425e20b658d63cd5ae2ed30be6348834470"
+  },
+  "paperVersion": "1.0",
+  "previousCommit": "932688fb11df2189246a4a79a4e09198dbe1fcdc",
+  "priorAxiomCount": 20,
+  "scope": "Compilation of the listed Lean sources. See README.md for the scope of the proofs.",
+  "sourceFiles": 5,
+  "warningCount": 0
+}

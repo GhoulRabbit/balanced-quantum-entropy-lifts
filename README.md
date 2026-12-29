@@ -5,6 +5,8 @@ Zirun Nie, Qiuzhen College, Tsinghua University
 
 [Paper](paper.pdf) · [LaTeX](paper.tex) · [Preprint page](https://ghoulrabbit.github.io/balanced-quantum-entropy-lifts/) · [Cite this version](https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/v1.0) · [Partial Lean proofs](lean/README.md)
 
+**Lean 4.37.1.** [`lean-v4.37.1`](https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/lean-v4.37.1) fixes the proof files and toolchain for this check. See [build instructions](lean/README.md) and the [Lean 4.19.0 snapshot](https://github.com/GhoulRabbit/balanced-quantum-entropy-lifts/tree/932688fb11df2189246a4a79a4e09198dbe1fcdc). The manuscript remains at version 1.0. Its statements and the scope of the formalization are unchanged.
+
 ## Identification of variables in balanced quantum entropy inequalities
 
 Can every classical entropy inequality be recovered from a balanced quantum inequality by identification?

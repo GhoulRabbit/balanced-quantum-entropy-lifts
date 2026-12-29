@@ -1,7 +1,7 @@
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
@@ -21,7 +21,7 @@ theorem invert_insert (F : Finset ι → ℝ) (s : Finset ι) {a : ι} (ha : a �
   intro t ht
   have hts := mem_powerset.mp ht
   have hcard := card_le_card hts
-  rw [card_insert_of_not_mem ha, card_insert_of_not_mem (not_mem_mono hts ha),
+  rw [card_insert_of_notMem ha, card_insert_of_notMem (notMem_mono hts ha),
     Nat.succ_sub_succ_eq_sub, show s.card + 1 - t.card = s.card - t.card + 1 by omega,
     pow_succ]
   ring
@@ -34,7 +34,7 @@ theorem invert_powerset (F : Finset ι → ℝ) (s : Finset ι) :
     rw [sum_powerset_insert ha, ih]
     have e : (∑ t ∈ s.powerset, invert F (insert a t)) =
         ∑ t ∈ s.powerset, invert (fun u => F (insert a u) - F u) t :=
-      sum_congr rfl fun _ ht => invert_insert F _ (not_mem_mono (mem_powerset.mp ht) ha)
+      sum_congr rfl fun _ ht => invert_insert F _ (notMem_mono (mem_powerset.mp ht) ha)
     rw [e, ih]
     ring
 

@@ -1,5 +1,5 @@
 import Balance.Branch
-import Mathlib.Data.Complex.Basic
+import Mathlib.Basic.Complex.Basic
 import Mathlib.Data.Fintype.BigOperators
 
 /-! Finite complex arrays for the Hilbert--Schmidt argument.

@@ -2,7 +2,7 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Data.Finset.Max
 import Mathlib.Data.Fintype.Basic
-import Mathlib.Data.Real.Basic
+import Mathlib.Basic.Real.Basic
 import Mathlib.Tactic.Linarith
 
 /-! Finite packing. The type of points is restricted to the permitted tuples.
@@ -63,7 +63,7 @@ theorem capacity_or_cover [Fintype κ] (fibre : κ → Finset ι) (cap : κ → 
     by_cases hh : a ∈ fibre j
     · have h : d ≤ cap j - ∑ x ∈ fibre j, q x :=
         hmin (slack j) (mem_insert_of_mem (mem_image_of_mem slack (show j ∈ touch by simp [touch,hh])))
-      rw [if_pos hh]
+      rw [ite_eq_left hh]
       linarith
     · simpa [hh] using hq.2.2 j
   rcases mem_insert.mp hd with hd0|hd1
@@ -78,14 +78,14 @@ theorem capacity_or_cover [Fintype κ] (fibre : κ → Finset ι) (cap : κ → 
     unfold hit
     rw [total]
     rcases mem_insert.mp hk with rfl|hk'
-    · rw [if_pos hj',← hdj]
+    · rw [ite_eq_left hj',← hdj]
       unfold slack
       linarith
     · have hk0 : a ∉ fibre k := fun h => ha ⟨k,h,sat k hk'⟩
-      rw [if_neg hk0,add_zero]
+      rw [ite_eq_right hk0,add_zero]
       exact sat k hk'
   have h := maximal _ hs'
-  rw [card_insert_of_not_mem hjn] at h
+  rw [card_insert_of_notMem hjn] at h
   exact False.elim ((Nat.not_succ_le_self _) h)
 
 /-- Atoms at a common cap cannot cover too much cardinality on one margin. -/
